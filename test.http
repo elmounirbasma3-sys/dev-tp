@@ -26,3 +26,25 @@ Content-Type: application/json
 
 ### Supprimer un produit (204)
 DELETE {{url}}/3
+
+### GET d'un produit inexistant (404)
+GET {{url}}/9999
+
+### POST sans price (400)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "title": "Produit sans prix"
+}
+
+### PATCH d'un produit inexistant (404)
+PATCH {{url}}/9999
+Content-Type: application/json
+
+{
+  "price": 1
+}
+
+### DELETE d'un produit inexistant (404)
+DELETE {{url}}/9999
