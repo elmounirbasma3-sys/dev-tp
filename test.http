@@ -1,0 +1,28 @@
+@url = http://localhost:3000/products
+
+### Tous les produits (200)
+GET {{url}}
+
+### Un produit (200)
+GET {{url}}/2
+
+### Ajouter un produit (201)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "title": "Clavier mécanique",
+  "price": 59.9,
+  "category": "accessoires"
+}
+
+### Modifier le prix (200)
+PATCH {{url}}/2
+Content-Type: application/json
+
+{
+  "price": 9.99
+}
+
+### Supprimer un produit (204)
+DELETE {{url}}/3
