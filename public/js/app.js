@@ -2,13 +2,20 @@ const liste = document.querySelector('#liste')
 const modele = document.querySelector('#modele-carte')
 const modale = new bootstrap.Modal('#modale')
 
+const recherche = document.querySelector('#recherche')
+const categorie = document.querySelector('#categorie')
+const tri = document.querySelector('#tri')
+const ordre = document.querySelector('#ordre')
+const compteur = document.querySelector('#compteur')
+
 let products = []
 
 // Demande les produits à l'API
 async function chargerProduits() {
   const response = await fetch('/products')
   products = await response.json()
-  afficher(products)
+  remplirCategories()
+  actualiser()
 }
 
 // Construit la carte d'un produit
@@ -65,7 +72,54 @@ async function supprimer(id) {
   }
 
   products = products.filter((p) => p.id !== id)
-  afficher(products)
+  actualiser()
 }
+
+function remplirCategories() {
+  const categories = [...new Set(products.map((p) => p.category).filter(Boolean))].sort()
+  for (const nom of categories) {
+    categorie.add(new Option(nom, nom))
+  }
+}
+
+function filtrer(produits) {
+  const texte = recherche.value.trim().toLowerCase()
+
+  return produits.filter((p) => {
+    const titre = (p.title ?? '').toLowerCase()
+    const okTexte = !texte || titre.includes(texte)
+    const okCategorie = !categorie.value || p.category === categorie.value
+    return okTexte && okCategorie
+  })
+}
+
+function trier(produits) {
+  const champ = tri.value
+  if (champ === '') return produits
+
+  const sens = ordre.value === 'asc' ? 1 : -1
+
+  // sort() modifie le tableau d'origine : on trie donc une copie.
+  const copie = [...produits]
+  copie.sort((a, b) => {
+    if (champ === 'title') {
+      return sens * String(a.title ?? '').localeCompare(String(b.title ?? ''))
+    }
+    return sens * ((a[champ] ?? 0) - (b[champ] ?? 0))
+  })
+  return copie
+}
+
+function actualiser() {
+  const visibles = trier(filtrer(products))
+  afficher(visibles)
+  compteur.textContent =
+    visibles.length === 0 ? 'Aucun résultat' : `${visibles.length} produit(s)`
+}
+
+recherche.addEventListener('input', actualiser)
+categorie.addEventListener('change', actualiser)
+tri.addEventListener('change', actualiser)
+ordre.addEventListener('change', actualiser)
 
 chargerProduits()

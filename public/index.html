@@ -10,6 +10,37 @@
   <main class="container py-4">
     <h1 class="mb-4">Catalogue de produits</h1>
 
+    <!-- Étape 6 : filtres et tri -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-4">
+        <label for="recherche" class="form-label">Rechercher</label>
+        <input id="recherche" type="search" class="form-control" placeholder="Titre du produit">
+      </div>
+      <div class="col-md-3">
+        <label for="categorie" class="form-label">Catégorie</label>
+        <select id="categorie" class="form-select">
+          <option value="">Toutes</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="tri" class="form-label">Trier par</label>
+        <select id="tri" class="form-select">
+          <option value="">Ordre d'origine</option>
+          <option value="title">Titre</option>
+          <option value="price">Prix</option>
+          <option value="rating">Note</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="ordre" class="form-label">Ordre</label>
+        <select id="ordre" class="form-select">
+          <option value="asc">Croissant</option>
+          <option value="desc">Décroissant</option>
+        </select>
+      </div>
+    </div>
+    <p id="compteur" class="text-secondary"></p>
+
     <!-- Les cartes seront ajoutées ici -->
     <div id="liste" class="row g-3"></div>
   </main>
