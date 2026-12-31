@@ -5,11 +5,7 @@ const app = express()
 const PORT = process.env.PORT || 3000
 
 app.use(express.json())
-
-app.get('/', (req, res) => {
-  res.send('Bonjour Express')
-})
-
+app.use(express.static('public'))
 app.use('/products', productsRouter)
 
 app.listen(PORT, () => {
